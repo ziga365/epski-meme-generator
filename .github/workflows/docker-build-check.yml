@@ -1,0 +1,14 @@
+name: Neobvezno, a za +bonus (check ce se docker zbuilda)
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorij
+        uses: actions/checkout@v4 # githubov prebuild checkout action v4 (ubuntu klonira repo pa checka out ta commit)
+
+      - name: Build Docker image
+        run: docker build -t meme-generator .
