@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, send_file
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from io import BytesIO
+import os
 
 app = Flask(__name__)
 
@@ -127,4 +128,5 @@ def generate():
     return "STVAR DOBLJENA"
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=True)
+    port = int(os.environ.get("PORT", 5001)) # dobi port kot environment variable kar je definirano v dockerfajlu
+    app.run(host="0.0.0.0", port=port, debug=True)
