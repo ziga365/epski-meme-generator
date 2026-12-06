@@ -1,0 +1,152 @@
+@font-face {
+    font-family: "Aptos";
+    src: url("fonts/Aptos.ttf");
+}
+
+* {
+    font-family: Aptos;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    /* background-color: rgb(20, 0, 30); 
+    color: aliceblue;*/
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h2 {
+    text-align: center;
+    margin: 5%;
+}
+
+.file-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 200px;
+    border: 3px dashed #999;
+    border-radius: 12px;
+    background: #f7f7f7;
+    color: #111;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.file-dropzone:hover {
+    border-color: #ff5e00;
+}
+
+.navbar {
+    overflow: hidden;
+    display: flex;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #eee;
+}
+
+.marquee {
+    display: inline-flex;
+    gap: 16px;
+    animation: bounce 8s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(calc(100vw - 100% - 32px));
+    }
+}
+
+.panels {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    padding: 12px;
+}
+
+.panel {
+    padding: 16px;
+}
+
+.left, .right {
+    flex: 1;
+}
+
+.middle {
+    border: 4px solid black;
+    flex: 2;
+}
+
+.footer {
+    padding: 12px 16px;
+    background: #180000;
+}
+
+
+.result-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.slika-box {
+    width: min(600px, 90%);
+    margin: 40px auto;
+    padding: 20px;
+    border: 2px solid #ccc;
+    background-color: #9d9d9d;
+}
+
+.slika-box img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.result-gumbi {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 20px;
+}
+
+.result-gumbi a {
+    padding: 10px 16px;
+    background: #eee;
+    color: #000;
+    text-decoration: none;
+    border: 2px solid #000;
+}
+
+.result-gumbi a:hover {
+    background: #ddd;
+}
+
+.operativni-del {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 16px;
+    padding: 5%;
+}
+
+.left-box {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.right-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+}

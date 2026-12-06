@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+    <title>EPSKI JAZJAZ GENERATOR</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="marquee">
+            <a href="">Domov</a>
+            <a href="/galerija">galerija</a>
+        </div>
+    </nav>
+    <main class="panels">
+        <section class="panel left">Left</section>
+        <section class="panel middle">
+            <h2>Epska sekcija epskega generiranja:</h2>
+            <form action="/generate" method="POST" enctype="multipart/form-data">
+            <div class="operativni-del">
+                <label class="file-dropzone" ondragover="event.preventDefault(); this.classList.add('dragover')"
+                    ondragleave="this.classList.remove('dragover')"
+                    ondrop="event.preventDefault(); this.classList.remove('dragover'); const inp = this.querySelector('input[type=file]'); inp.files = event.dataTransfer.files; inp.dispatchEvent(new Event('change'));">
+                    <input type="file" name="image" accept="image/*" required hidden
+                        onchange="this.nextElementSibling.textContent = this.files[0]?.name || 'Choose an image'">
+                    <span>Choose or drop an image</span>
+                </label>
+                <div class="right-box">
+                    Font:
+                    <select name="font">
+                        <option value="impact">Impact</option>
+                        <option value="papyrus">Papyrus</option>
+                        <option value="comic_sans">Comic Sans</option>
+                    </select>
+                    <input type="text" name="top_text" placeholder="TOP TEXT">
+                    <input type="text" name="bottom_text" placeholder="BOTTOM TEXT">
+                    <label class="checkbox-row">
+                        <input type="checkbox" name="deepfry">
+                        <span>DEEPFRY</span>
+                    </label>
+                    <button type="submit">Memefy</button>
+                </div>
+            </div>
+            </form>
+        </section>
+        <section class="panel right">Right</section>
+    </main>
+    
+    <footer class="footer">Footer</footer>
+</body>
+</html>

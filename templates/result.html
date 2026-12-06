@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vaš jazjaz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-body">
+    <h1>jazjaz:</h1>
+    <div class="slika-box">
+        <img src="{{ url_for('static', filename='generated_meme.png') }}">
+    </div>
+    <br>
+    <div class="result-gumbi">
+        <a href="/">Domov</a>
+        <a href="{{ url_for('static', filename='generated_meme.png') }}" download>Download jazjaz</a>
+    </div>
+</body>
+
+</html>
