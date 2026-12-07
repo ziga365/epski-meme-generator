@@ -20,6 +20,17 @@
         <img src="{{ url_for('static', filename='images/kost_h.png') }}" alt="Meme 2">
         <img src="{{ url_for('static', filename='images/kost_v.png') }}" alt="Meme 3">
     </div>
+    <audio id="bg-audio" src="{{ url_for('static', filename='background-music.mp3') }}" autoplay loop></audio>
+    <script>
+        const audio = document.getElementById("bg-audio");
+        // Unmute automatically on the first click/tap if you want sound right away after interacting
+        document.addEventListener("click", () => {
+            if (audio) {
+                audio.muted = false;
+                audio.play().catch(() => { });
+            }
+        }, { once: true });
+    </script>
 </body>
 
 </html>
