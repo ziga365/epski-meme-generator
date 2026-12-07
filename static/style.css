@@ -186,12 +186,20 @@ img {
 }
 
 .slika-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
     width: min(600px, 90%);
     margin: 40px auto;
     padding: 20px;
     border: 2px solid #ccc;
     background-color: #9d9d9d;
 }
+
+
 
 .slika-box img {
     display: block;

@@ -22,7 +22,7 @@ def generate():
         img = Image.open(uploaded_file)
         img = ImageOps.exif_transpose(img) # stvar je sama obracala slike, oz. jih ni prav obrnala ker se vcasih rotation shrani v metadata
     except Exception:
-        return "Error: uploaded file is not a valid image.", 400 # 400 je bad request kar je kr kul uporabit
+        return "Error: uploadan file ni veljavna slika.", 400 # 400 je bad request kar je kr kul uporabit
 
     deepfry_set = request.form.get("deepfry")
     if deepfry_set:
