@@ -1,13 +1,13 @@
 from flask import Flask, render_template, request, send_file
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 from io import BytesIO
 import os
+import uuid
 
 app = Flask(__name__)
 
 @app.route("/")
 def pozdrav_memelordi():
-    #return "<h1>Pozdrav, svet!</h1>"
     return render_template("index.html")
 
 @app.route("/galerija")
@@ -20,6 +20,7 @@ def generate():
 
     try:
         img = Image.open(uploaded_file)
+        img = ImageOps.exif_transpose(img) # stvar je sama obracala slike, oz. jih ni prav obrnala ker se vcasih rotation shrani v metadata
     except Exception:
         return "Error: uploaded file is not a valid image.", 400 # 400 je bad request kar je kr kul uporabit
 
@@ -72,7 +73,7 @@ def generate():
         fill_color = "orange";
     
     else:
-        text_size = int(img.height / 7)
+        text_size = int(img.height / 8)
         font = ImageFont.truetype(font_files["impact"], text_size)
         outline_color = "black"
         fill_color = "white"
@@ -112,20 +113,9 @@ def generate():
 
         draw.text((x, bottom_y), bottom_text, font=font, fill=fill_color)
 
-    img.save("static/generated_meme.png")
-    # return f'<img src="{url_for("static", filename="generated_meme.png")}">'   
-
-    # buffer = BytesIO()
-    # img.save(buffer, format="PNG")
-    # buffer.seek(0)
-    # return send_file(buffer, mimetype="image/png")
+    img.save("static/epic_jazjaz.png")
 
     return render_template("result.html")
-
-    # request.files["image"] would give you the uploaded file
-    # request.form["top_text"] / request.form["bottom_text"] would give you the text
-    # (this is where you'd bring in Pillow later)
-    return "STVAR DOBLJENA"
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001)) # dobi port kot environment variable kar je definirano v dockerfajlu

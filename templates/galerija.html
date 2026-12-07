@@ -10,17 +10,16 @@
 
 <body>
     <nav class="navbar">
-        <a href="/">Domov</a>
-        <a href="ideje.html">Ideje</a>
-        <a href="galerija.html">galerija</a>
+        <div class="marquee">
+            <a href="/">Domov</a>
+            <a href="/galerija">Galerija</a>
+        </div>
     </nav>
-    <main class="panels">
-        <section class="panel left">Left</section>
-        <section class="panel middle">Middle</section>
-        <section class="panel right">Right</section>
-    </main>
-
-    <footer class="footer">Footer</footer>
+    <div class="galerija-grid">
+        <img src="{{ url_for('static', filename='epic_jazjaz.png') }}" alt="Meme 1">
+        <img src="{{ url_for('static', filename='images/kost_h.png') }}" alt="Meme 2">
+        <img src="{{ url_for('static', filename='images/kost_v.png') }}" alt="Meme 3">
+    </div>
 </body>
 
 </html>

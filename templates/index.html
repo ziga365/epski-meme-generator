@@ -3,28 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+    <link id="css-tema" rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
     <title>EPSKI JAZJAZ GENERATOR</title>
 </head>
 <body>
     <nav class="navbar">
         <div class="marquee">
             <a href="">Domov</a>
-            <a href="/galerija">galerija</a>
+            <a href="/galerija">Galerija</a>
         </div>
     </nav>
     <main class="panels">
-        <section class="panel left">Left</section>
+        <div class="full-width-banner">
+            EPSKI GENERATOR JAZJAZ-EV
+        </div>
+        <section class="panel left">
+            <img src="static/images/expl2.gif" alt="super kul eksplozija">
+        </section>
         <section class="panel middle">
-            <h2>Epska sekcija epskega generiranja:</h2>
+            <h2>EPSKA SEKCIJA EPSKEGA GENERIRANJA</h2>
             <form action="/generate" method="POST" enctype="multipart/form-data">
             <div class="operativni-del">
-                <label class="file-dropzone" ondragover="event.preventDefault(); this.classList.add('dragover')"
-                    ondragleave="this.classList.remove('dragover')"
-                    ondrop="event.preventDefault(); this.classList.remove('dragover'); const inp = this.querySelector('input[type=file]'); inp.files = event.dataTransfer.files; inp.dispatchEvent(new Event('change'));">
-                    <input type="file" name="image" accept="image/*" required hidden
-                        onchange="this.nextElementSibling.textContent = this.files[0]?.name || 'Choose an image'">
-                    <span>Choose or drop an image</span>
+                <label class="file-dropzone" ondragover="event.preventDefault(); this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="event.preventDefault(); this.classList.remove('dragover'); const inp = this.querySelector('input[type=file]'); inp.files = event.dataTransfer.files; inp.dispatchEvent(new Event('change'));">
+                    <input type="file" name="image" accept="image/*" required hidden onchange="this.nextElementSibling.textContent = this.files[0]?.name || 'Choose an image'">
+                    <span>Izberi sliko</span>
                 </label>
                 <div class="right-box">
                     Font:
@@ -39,14 +41,17 @@
                         <input type="checkbox" name="deepfry">
                         <span>DEEPFRY</span>
                     </label>
-                    <button type="submit">Memefy</button>
+                    <button type="submit">GENERIRAJ</button>
                 </div>
             </div>
             </form>
         </section>
-        <section class="panel right">Right</section>
+        <section class="panel right">
+            <img src="static/images/expl2.gif" alt="super kul eksplozija">
+        </section>
     </main>
     
-    <footer class="footer">Footer</footer>
+    <footer class="footer">Epska noga
+    </footer>
 </body>
 </html>
