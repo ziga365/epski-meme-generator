@@ -79,15 +79,25 @@ def generate():
         fill_color = "white"
 
     margin = img.height * 0.05
-    outline_size = max(1, int(text_size / 15));
+    max_text_width = img.width * 0.9
+    temp_text_size = text_size
 
     if top_text:
         bbox = draw.textbbox((0, 0), top_text, font=font) # bounding box, photoshop trim okol teksta, vrne tuple, [0] x levo, [1] y gor, [2] x desno, [3] y dol
         text_width = bbox[2] - bbox[0]
         text_height = bbox[3] - bbox[1]
+
+        size = text_size
+        while text_width > max_text_width and size > 10:
+            size -= 2
+            font = ImageFont.truetype(font_files[font_choice], size)
+            bbox = draw.textbbox((0, 0), top_text, font=font)
+            text_width = bbox[2] - bbox[0]
+
         x = (img.width - text_width) / 2
         top_y = margin
 
+        outline_size = max(1, int(size / 15))
         # fake outline, isti tekst mal levo desno gor dol
         if font_choice != "comic_sans":
             draw.text((x-outline_size, top_y-outline_size), top_text, font=font, fill=outline_color)
@@ -98,12 +108,23 @@ def generate():
         draw.text((x, top_y), top_text, font=font, fill=fill_color)
     
     if bottom_text:
+        text_size = temp_text_size
+        font = ImageFont.truetype(font_files[font_choice], text_size)
         bbox = draw.textbbox((0, 0), bottom_text, font=font)
         text_width = bbox[2] - bbox[0]
         text_height = bbox[3] - bbox[1]
+
+        size = text_size
+        while text_width > max_text_width and size > 10:
+            size -= 2
+            font = ImageFont.truetype(font_files[font_choice], size)
+            bbox = draw.textbbox((0, 0), bottom_text, font=font)
+            text_width = bbox[2] - bbox[0]
+
         x = (img.width - text_width) / 2
         bottom_y = img.height - (text_height * 1.2) - margin
 
+        outline_size = max(1, int(size / 15))
         # fake outline, isti tekst mal levo desno gor dol
         if font_choice != "comic_sans":
             draw.text((x-outline_size, bottom_y-outline_size), bottom_text, font=font, fill=outline_color)
